@@ -1,5 +1,6 @@
 import glob
 import os
+import re
 
 import numpy as np
 from mcap_ros2.reader import read_ros2_messages
@@ -15,14 +16,16 @@ def quat_to_euler(x, y, z, w):
 def mcap_files(path):
     """Accept a rosbag2 directory (with *.mcap + metadata.yaml) or a single .mcap"""
     if os.path.isdir(path):
-        files = sorted(glob.glob(os.path.join(path, '*.mcap')))
+        # natural sort so rosbag2 split files go _0, _1, ..., _10 (not _0, _1, _10, _2)
+        files = sorted(glob.glob(os.path.join(path, '*.mcap')),
+                       key=lambda f: [int(c) if c.isdigit() else c for c in re.split(r'(\d+)', f)])
         if not files:
             raise FileNotFoundError(f'No .mcap files in {path}')
         return files
     return [path]
 
 
-def read_bag(path, topic='/imu', storage_id=None):
+def read_bag(path, topic='/imu'):
     """Read an IMUmsg rosbag into a dict of numpy arrays, using mcap.
        - time starts at 0
     """
