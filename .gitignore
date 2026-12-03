@@ -5,4 +5,3 @@ __pycache__/
 *.pyc
 .venv/
 *.db3
-*.mcap
