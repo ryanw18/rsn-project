@@ -1,0 +1,8 @@
+mediapipe>=0.10.14
+opencv-python
+numpy
+scipy
+pandas
+matplotlib
+mcap-ros2-support
+dtw-python

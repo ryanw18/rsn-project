@@ -1,7 +1,6 @@
-ros2_ws/build/
-ros2_ws/install/
-ros2_ws/log/
 __pycache__/
 *.pyc
-.venv/
-*.db3
+models/
+results/
+comparison/
+*.pose.npz
