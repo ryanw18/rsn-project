@@ -1,4 +1,3 @@
-"""End-to-end check on the recorded bags. Skipped when the (gitignored) .mcap data isn't present."""
 import glob
 import os
 
@@ -48,5 +47,4 @@ def test_bad_form_bags_are_flagged(name, thr, failed_check):
     _, ref = _analyze("good_form_1")
     summary, _ = _analyze(name, thr, ref)
     assert summary["good_reps"] == 0
-    # the expected fault must actually be among the reasons reps failed
     assert any(r["checks"][failed_check]["passed"] is False for r in summary["rep_results"])

@@ -5,13 +5,6 @@ import numpy as np
 
 
 def fit_ellipsoid(mag: np.ndarray):
-    """
-    Fits an ellipsoid to 3D magnetometer points (N x 3) and returns:
-      b: (3,) hard-iron offset vector (same units as the input, Tesla)
-      A: (3, 3) soft-iron calibration matrix such that m_cal = A @ (m_raw - b), with m_cal in Tesla
-         and a magnitude of ~50 uT
-    The fit is done internally in uT so the least-squares problem is well scaled.
-    """
     mag = mag * 1e6  # Tesla -> uT
     x, y, z = mag[:, 0], mag[:, 1], mag[:, 2]
 
@@ -22,7 +15,6 @@ def fit_ellipsoid(mag: np.ndarray):
     ])
     v = np.linalg.lstsq(D, np.ones_like(x), rcond=None)[0]
 
-    # Algebraic form matrix
     M = np.array([
         [v[0], v[3], v[4], v[6]],
         [v[3], v[1], v[5], v[7]],
@@ -30,7 +22,6 @@ def fit_ellipsoid(mag: np.ndarray):
         [v[6], v[7], v[8], -1.0]
     ])
 
-    # Hard-iron center b
     Q = M[:3, :3]
     b = -np.linalg.solve(Q, M[:3, 3])
 
@@ -40,7 +31,7 @@ def fit_ellipsoid(mag: np.ndarray):
     M_centered = T @ M @ T.T
     Q_norm = M_centered[:3, :3] / (-M_centered[3, 3])
 
-    # Soft-iron matrix A = sqrtm(Q_norm), scaled so the calibrated field magnitude is ~50 uT
+    # Soft-iron matrix, scaled
     eigvals, eigvecs = np.linalg.eigh(Q_norm)
     if np.any(eigvals <= 0):
         raise ValueError(
@@ -48,11 +39,10 @@ def fit_ellipsoid(mag: np.ndarray):
             "Check that the calibration bag covers all 3D orientations."
         )
 
-    target_field = 50.0  # nominal Earth field, uT
+    target_field = 50.0  # nominal Earth field
     A = eigvecs @ np.diag(np.sqrt(eigvals)) @ eigvecs.T * target_field
 
-    # b was fit in uT -> convert back to Tesla. A needs no conversion: the 1e6 (T->uT) on the input
-    # and the 1e-6 (uT->T) on the output cancel.
+    # b was fit in uT, so convert back to Tesla
     return b * 1e-6, A
 
 

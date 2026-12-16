@@ -32,7 +32,6 @@ def test_single_failure_makes_rep_bad_and_names_the_cause(good_rep, field, value
     assert not res["good"]
     assert res["checks"][check]["passed"] is False
     assert text in res["checks"][check]["detail"]
-    # every other check should still pass
     assert [c for c, v in res["checks"].items() if v["passed"] is False] == [check]
 
 

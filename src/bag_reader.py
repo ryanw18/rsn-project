@@ -26,7 +26,7 @@ def mcap_files(path):
 
 
 def read_bag(path, topic='/imu'):
-    """Read an IMUmsg rosbag into a dict of numpy arrays, using mcap.
+    """Read an IMUmsg rosbag into a dict of numpy arrays
        - time starts at 0
     """
     keys = ['sec', 'nsec', 'yaw', 'pitch', 'roll',

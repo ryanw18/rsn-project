@@ -5,7 +5,6 @@ from calibrate import fit_ellipsoid
 
 
 def _distorted_sphere(n=2000, seed=0):
-    """Points on a 50 uT sphere, squashed by a soft-iron matrix and shifted by a hard-iron offset (Tesla)."""
     rng = np.random.default_rng(seed)
     v = rng.normal(size=(n, 3))
     sphere = 50e-6 * v / np.linalg.norm(v, axis=1, keepdims=True)
@@ -29,7 +28,6 @@ def test_calibrated_field_is_a_50uT_sphere():
 
 
 def test_degenerate_data_raises():
-    # All points on a plane -> not a valid ellipsoid
     rng = np.random.default_rng(1)
     flat = np.column_stack([rng.normal(size=(200, 2)) * 1e-5, np.zeros(200)])
     with pytest.raises(ValueError):
