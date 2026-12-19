@@ -28,7 +28,11 @@ python -m imu_sim placements
 python mcap_to_csv.py ../FP-github/rsn-project/src/data/good_form_1 -o good_form_1.csv
 
 # everything at once: video of correct form + real IMU recording
-python -m imu_sim run lateral_raise.mp4 good_form_1.csv -p right_forearm --acc-unit m/s2 --gyr-unit rad/s -o results
+python -m imu_sim run lateral_raise.mp4 good_form_1.csv -p right_upper_arm --acc-unit m/s2 --gyr-unit rad/s -o results
+
+# or: every recorded session against the reference video, then the report figures
+python run_sessions.py        # -> report/runs/, report/*.csv
+python report_figures.py      # -> report/figs/, report/table_*
 ```
 
 ### Comparison modes (`--mode`)
@@ -65,7 +69,7 @@ python -m imu_sim run lateral_raise.mp4 good_form_1.csv -p right_forearm --acc-u
 
 ```
 python -m imu_sim extract  video.mp4 -o pose.npz --preview check.mp4 --model heavy
-python -m imu_sim simulate pose.npz -p right_forearm --rate 100 --cutoff 6 -o sim.csv --plot
+python -m imu_sim simulate pose.npz -p right_upper_arm --rate 100 --cutoff 6 -o sim.csv --plot
 python -m imu_sim compare  sim.csv imu.csv -o comparison
 ```
 

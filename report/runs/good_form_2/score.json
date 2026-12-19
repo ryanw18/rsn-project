@@ -1,0 +1,92 @@
+{
+  "session": {
+    "score": 92.64878453837802,
+    "rom": 99.16395347311065,
+    "shape": 99.9936599703614,
+    "smoothness": 96.29629629629629,
+    "tempo": 37.2584589876607
+  },
+  "grade": "excellent",
+  "weakest": "tempo",
+  "reps": [
+    {
+      "score": 93.51967545731264,
+      "rom": 100.0,
+      "shape": 100.0,
+      "smoothness": 100.0,
+      "tempo": 35.19675457312635
+    },
+    {
+      "score": 90.70398060837297,
+      "rom": 92.47558125799583,
+      "shape": 99.9429397332526,
+      "smoothness": 100.0,
+      "tempo": 37.308661851988475
+    },
+    {
+      "score": 93.40421041258364,
+      "rom": 100.0,
+      "shape": 100.0,
+      "smoothness": 100.0,
+      "tempo": 34.04210412583623
+    },
+    {
+      "score": 95.4859218825413,
+      "rom": 100.0,
+      "shape": 100.0,
+      "smoothness": 100.0,
+      "tempo": 54.85921882541288
+    },
+    {
+      "score": 93.42719904572407,
+      "rom": 100.0,
+      "shape": 100.0,
+      "smoothness": 100.0,
+      "tempo": 34.271990457240506
+    },
+    {
+      "score": 94.88440698501155,
+      "rom": 100.0,
+      "shape": 100.0,
+      "smoothness": 100.0,
+      "tempo": 48.84406985011531
+    },
+    {
+      "score": 95.18072902939048,
+      "rom": 100.0,
+      "shape": 100.0,
+      "smoothness": 100.0,
+      "tempo": 51.80729029390459
+    },
+    {
+      "score": 87.01688874000214,
+      "rom": 100.0,
+      "shape": 100.0,
+      "smoothness": 66.66666666666666,
+      "tempo": 36.83555406668808
+    },
+    {
+      "score": 90.2160486844634,
+      "rom": 100.0,
+      "shape": 100.0,
+      "smoothness": 100.0,
+      "tempo": 2.160486844633908
+    }
+  ],
+  "config": {
+    "rom_ok_deg": 5.0,
+    "rom_bad_deg": 30.0,
+    "overshoot_weight": 0.5,
+    "shape_ok_deg": 2.0,
+    "shape_bad_deg": 10.0,
+    "extra_peaks_bad": 3.0,
+    "tempo_ok_ratio": 1.5,
+    "tempo_bad_ratio": 4.0,
+    "weights": {
+      "rom": 0.4,
+      "shape": 0.3,
+      "smoothness": 0.2,
+      "tempo": 0.1
+    }
+  }
+}

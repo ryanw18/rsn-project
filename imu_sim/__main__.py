@@ -1,17 +1,3 @@
-"""Command line interface:  python -m imu_sim <command> ...
-
-  placements                      list the body segments a sensor can be placed on
-  extract  VIDEO                  video -> pose landmarks (.npz)
-  simulate VIDEO|POSE.npz         landmarks -> simulated IMU CSV
-  compare  SIM.csv REAL.csv       simulated vs real IMU -> metrics + plots
-  score    REPS.json              0-100 form score from a reps-mode result
-  run      VIDEO REAL.csv         all of the above in one go
-
-compare/run --mode:
-  reps  (default) rep by rep, tempo-independent: for a reference video and an
-        IMU recording made separately (different tempo, number of reps)
-  sync  one fixed time offset: for video and IMU recorded at the same time
-"""
 from __future__ import annotations
 
 import argparse
@@ -37,8 +23,8 @@ def _add_extract_args(p):
 
 
 def _add_sim_args(p):
-    p.add_argument("--placement", "-p", default="right_forearm", choices=sorted(PLACEMENTS),
-                   help="body segment the IMU is attached to (default right_forearm)")
+    p.add_argument("--placement", "-p", default="right_upper_arm", choices=sorted(PLACEMENTS),
+                   help="body segment the IMU is attached to (default right_upper_arm)")
     p.add_argument("--rate", type=float, default=100.0, help="output sample rate, Hz")
     p.add_argument("--cutoff", type=float, default=6.0,
                    help="low-pass cutoff for landmark trajectories, Hz (default 6)")

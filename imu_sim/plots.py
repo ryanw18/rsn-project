@@ -1,4 +1,3 @@
-"""Comparison figures (written as PNGs)."""
 from __future__ import annotations
 
 from pathlib import Path

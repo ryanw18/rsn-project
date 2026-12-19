@@ -1,4 +1,4 @@
-"""Simulate IMU data from video (pose estimation) and compare it with real IMU recordings."""
+# simulate data from IMU
 from .compare import CompareConfig, compare, summary_table
 from .imu_io import load_imu_csv
 from .pose import PoseSequence, extract_pose

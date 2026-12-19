@@ -1,9 +1,4 @@
-"""Load a real IMU recording from CSV into the standard SI layout.
 
-Standard layout: time (s, starting at 0), acc_x/y/z (m/s^2), gyr_x/y/z (rad/s).
-Column names and units are auto-detected where possible; override them when
-the guess is wrong (the guesses are printed).
-"""
 from __future__ import annotations
 
 import re

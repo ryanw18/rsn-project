@@ -1,21 +1,3 @@
-"""MediaPipe pose landmark names and the IMU placements that can be simulated.
-
-A placement describes the rigid body segment the IMU is strapped to:
-
-* ``proximal`` -> ``distal`` defines the segment's long axis (sensor x-axis).
-* ``ref_from`` -> ``ref_to`` is a second direction used to fix rotation about
-  that axis. It is orthogonalised against x to give the sensor y-axis, and
-  z = x cross y.
-* ``fraction`` says where along the segment the sensor sits
-  (0 = proximal joint, 1 = distal joint).
-
-Each endpoint is a tuple of landmark names; when it has several names their
-mean is used (e.g. the hip centre is the mean of both hips).
-
-The simulated sensor axes are *segment* axes. The real IMU will almost never
-be mounted with its axes exactly along them, so ``compare`` estimates the
-fixed mounting rotation from data.
-"""
 from __future__ import annotations
 
 from dataclasses import dataclass

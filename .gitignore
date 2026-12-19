@@ -4,3 +4,4 @@ models/
 results/
 comparison/
 *.pose.npz
+poses/*_preview.mp4

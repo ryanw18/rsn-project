@@ -1,17 +1,3 @@
-"""Step 3: compare the simulated ("correct form") IMU signal with a real recording.
-
-1. Resample both signals to a common rate and band-limit the real IMU to the
-   same cutoff as the video-derived one, so the comparison is fair.
-2. Time sync: cross-correlate the rotation-invariant magnitudes |gyr| and
-   |acc|, which do not depend on how the sensor is mounted.
-3. Mounting: estimate the fixed rotation between the simulated segment axes
-   and the real sensor axes (Kabsch / Wahba on gyroscope vectors), plus a
-   constant gyroscope bias, then express the simulated signal in the real
-   sensor frame.
-4. Metrics on the synced overlap: per-axis RMSE, normalised RMSE and Pearson r.
-5. Dynamic time warping (DTW) on all six channels, so tempo differences
-   between the reference and the attempt are not counted as form errors.
-"""
 from __future__ import annotations
 
 import json

@@ -1,0 +1,22 @@
+reference (video): 7 reps (0 partial), template = rep 6
+attempt (IMU):     13 reps (0 partial)
+
+                             template reference (mean +/- sd)   attempt (mean +/- sd)     diff
+peak elevation [deg]             87.3         82.7 +/- 10.8           99.0 +/- 5.9       +11.6
+rep duration [s]                  1.6          1.7 +/- 0.2             2.3 +/- 1.0        +0.8
+raise time [s]                    0.5          0.5 +/- 0.1             0.7 +/- 0.5        +0.3
+hold at top [s]                   0.5          0.7 +/- 0.1             0.4 +/- 0.3        -0.1
+lower time [s]                    0.6          0.5 +/- 0.1             1.2 +/- 0.5        +0.6
+peak angular speed [deg/s]      151.4        160.2 +/- 27.0          259.8 +/- 75.4     +108.4
+speed peaks / rep                 2.0          2.0 +/- 0.0             2.5 +/- 1.5        +0.5
+tempo (attempt / template)                                            1.50 +/- 0.66  
+shape error after DTW [deg]                                            3.1 +/- 1.3   
+
+mounting residual 10.7 deg; per-channel after warping + mounting:
+channel      RMSE unit        r
+acc_x       0.930 m/s2     0.98
+acc_y       1.708 m/s2     0.23
+acc_z       1.302 m/s2     0.65
+gyr_x       1.466 rad/s   -0.15
+gyr_y       1.115 rad/s    0.84
+gyr_z       0.913 rad/s    0.17

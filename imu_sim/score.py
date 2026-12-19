@@ -1,19 +1,3 @@
-"""Simple 0-100 form score from a reps-mode comparison.
-
-Each attempt rep gets four sub-scores, each 100 inside a tolerance band and
-falling linearly to 0 at a "bad" limit:
-
-  range of motion  peak elevation vs the template rep (falling short costs
-                   twice as much as overshooting)
-  shape            DTW shape error: mean angle difference after time warping
-  smoothness       extra speed peaks beyond the ideal 2 (one raise, one lower)
-  tempo            rep duration vs the template, on a log scale so 2x slower
-                   and 2x faster count the same
-
-The rep score is the weighted mean of the sub-scores, and the session score is
-the mean over all attempt reps (partial reps included; they score low on range
-of motion by themselves). Tolerances and weights are in ScoreConfig.
-"""
 from __future__ import annotations
 
 import json

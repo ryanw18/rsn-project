@@ -1,29 +1,3 @@
-"""Rep-by-rep comparison that does not depend on tempo or on recording at the same time.
-
-Use this when the reference (video) and the attempt (real IMU) were recorded
-separately: different tempo, number of reps and pauses. ``compare.compare``
-assumes one fixed time offset and fails in that case.
-
-1. Elevation. For each recording, the "up" direction in the sensor frame
-   (simulated: from the segment orientation; real: low-passed accelerometer)
-   is compared with "up" at rest, at the start of the recording. The angle
-   between them is how far the segment has moved from its starting pose
-   relative to gravity, e.g. the arm elevation in a lateral raise. It does not
-   depend on how the sensor is mounted, so no time sync or axis alignment is
-   needed yet.
-2. Reps are segmented from the peaks of that angle.
-3. The most typical reference rep (smallest total DTW distance to the other
-   reference reps) becomes the template.
-4. Each attempt rep is time-normalised (0-100 % of the rep) and then aligned
-   to the template with DTW (dtw-python, slope-constrained step pattern), which
-   removes tempo differences without letting the warp hide changes in shape.
-5. The sensor mounting is estimated from the warped pairs (Wahba on the "up"
-   vectors and gyro directions), and the simulated signals are rotated into
-   the real sensor's axes for per-channel metrics.
-6. Per-rep form features are compared with the template: peak elevation,
-   duration, up / hold / down times, peak angular speed and smoothness (the
-   number of speed peaks per rep; 2 = one smooth raise and one smooth lower).
-"""
 from __future__ import annotations
 
 import json

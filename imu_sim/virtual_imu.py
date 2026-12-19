@@ -1,20 +1,3 @@
-"""Step 2: landmarks -> simulated accelerometer + gyroscope for one body segment.
-
-Physics
--------
-Let R(t) rotate sensor-frame vectors into the world frame, p(t) be the sensor
-position in the world and g the gravity vector in the world frame.
-
-* Accelerometer (specific force, what a real MEMS accelerometer reports):
-      f_s = R^T (p'' - g)          -> reads about +9.81 m/s^2 "up" at rest
-* Gyroscope (body-frame angular velocity):
-      [w_s]x = R^T R'              -> from  R_{k-1}^T R_{k+1} = exp(2 dt [w_s]x)
-
-Pose landmarks are noisy and differentiating twice amplifies noise, so the
-landmark trajectories are low-pass filtered (zero-phase Butterworth) first.
-Positions are then fitted with a cubic spline and orientations with a
-rotation spline, which also resamples to the requested output rate.
-"""
 from __future__ import annotations
 
 import sys
@@ -37,7 +20,7 @@ CHANNELS = ACC + GYR
 
 @dataclass
 class SimConfig:
-    placement: str = "right_forearm"
+    placement: str = "right_upper_arm"  # where the real IMU was worn: halfway shoulder -> elbow
     rate: float = 100.0          # output sample rate, Hz
     cutoff: float = 6.0          # low-pass cutoff applied to landmarks, Hz
     root_motion: bool = True     # add whole-body translation estimated from the image
@@ -84,14 +67,7 @@ def _longest_gap(t: np.ndarray, valid: np.ndarray) -> float:
 
 
 def estimate_root_translation(pose: PoseSequence, world: np.ndarray, image: np.ndarray) -> np.ndarray:
-    """Approximate hip-centre translation in metres (camera x/y plane only).
-
-    MediaPipe world landmarks are hip-centred, so whole-body motion (squat
-    descent, jumps, walking) is missing. We recover it from the hip centre's
-    pixel trajectory, scaled by a robust metres-per-pixel factor obtained by
-    comparing bone lengths in the world (x/y projection) and in the image.
-    Depth motion toward/away from the camera is not recovered.
-    """
+    # compute whole body motion, not just what was generated with MediaPipe (hip centered)
     px = image[..., :2] * np.array([pose.width, pose.height])
     bones = [(11, 12), (23, 24), (11, 23), (12, 24), (23, 25), (24, 26),
              (25, 27), (26, 28), (11, 13), (12, 14), (13, 15), (14, 16)]
